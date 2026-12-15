@@ -6,6 +6,8 @@ import { Autoplay, EffectFade } from "swiper/modules";
 
 import { Socials } from "~/components";
 import { Button } from "~/theme/components";
+import { HeroParticles } from "./HeroParticles";
+import { HangingOrnaments } from "./HangingOrnaments";
 import { items } from "./Hero.data";
 import {
   StyledWrapper,
@@ -82,6 +84,9 @@ const Hero: React.FC = () => {
           )}
         </StyledSlider>
       )}
+
+      <HangingOrnaments />
+      <HeroParticles />
 
       <StyledFlagWrapper>
         <StyledFlag

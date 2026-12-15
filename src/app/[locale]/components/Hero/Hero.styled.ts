@@ -139,7 +139,7 @@ export const StyledTitle = styled.h2(
   }),
   () => css`
     animation-name: ${fadeInDown};
-  `
+  `,
 );
 
 export const StyledText = styled.p(
@@ -162,8 +162,24 @@ export const StyledText = styled.p(
   }),
   () => css`
     animation-name: ${fadeInDown};
-  `
+  `,
 );
+
+export const StyledParticles = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+
+  & > div,
+  canvas {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+  }
+`;
 
 export const StyledHoliday = styled.div(({ theme: { devices } }) => ({
   color: "white",
@@ -212,7 +228,7 @@ export const StyledButtons = styled.div(
   },
   () => css`
     animation-name: ${fadeInUp};
-  `
+  `,
 );
 
 export const StyledFlagWrapper = styled.div(({ theme: { devices } }) => ({
