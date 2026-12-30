@@ -20,19 +20,19 @@ export const POST = async (request: NextRequest): Promise<Response> => {
     });
 
     const response = await fetch(
-      "https://api.telegram.org/bot8015378230:AAHUe4n6Gp4t75cImtOg_D_yU_AOU9BeKQU/sendMessage",
+      `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
       {
         body: JSON.stringify({
-          chat_id: -4507786399,
+          chat_id: process.env.TELEGRAM_CHAT_ID,
           text: `Zpráva kontaktního formuláře \n\n ${message.join(
-            "\n\n"
+            "\n\n",
           )} \n===============================`,
         }),
         headers: {
           "Content-Type": "application/json",
         },
         method: "POST",
-      }
+      },
     );
 
     if (response.ok) {

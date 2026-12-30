@@ -21,8 +21,13 @@ import {
 const phonePattern =
   /\(?\+[0-9]{1,3}\)? ?-?[0-9]{1,3} ?-?[0-9]{3,5} ?-?[0-9]{4}( ?-?[0-9]{3})?/;
 
-const Form: React.FC = () => {
+interface IProps {
+  enabled: boolean;
+}
+
+const Form: React.FC<IProps> = ({ enabled: enabledProp }) => {
   const t = useTranslations();
+  const [enabled, setEnabled] = useState(enabledProp);
   const [success, toggleSuccess] = useState<boolean>(false);
   const validationSchema = object().shape({
     date: string().required(t("reservation.form.errors.date")),
@@ -67,7 +72,17 @@ const Form: React.FC = () => {
         body: JSON.stringify(values),
         method: "POST",
       });
-      const data = (await response.json()) as { success: boolean };
+      const data = (await response.json()) as {
+        error?: string;
+        success: boolean;
+      };
+
+      if (data.error === "reservations_disabled") {
+        setEnabled(false);
+        toggleSuccess(false);
+
+        return;
+      }
 
       if (response.ok && data && data.success) {
         toggleSuccess(true);
@@ -89,7 +104,12 @@ const Form: React.FC = () => {
   return (
     <StyledWrapper>
       <Container>
-        {success ? (
+        {!enabled ? (
+          <React.Fragment>
+            <StyledTitle>{t("reservation.form.disabledTitle")}</StyledTitle>
+            <StyledHint>{t("reservation.form.disabledText")}</StyledHint>
+          </React.Fragment>
+        ) : success ? (
           <React.Fragment>
             <StyledTitle>{t("reservation.form.success")}</StyledTitle>
             <StyledHint>{t("reservation.form.successText")}</StyledHint>

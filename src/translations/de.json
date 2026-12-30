@@ -62,6 +62,8 @@
         "timeMin": "Mindestreservierungszeit"
       },
       "submit": "Buch",
+      "disabledTitle": "Online-Reservierungen sind derzeit deaktiviert",
+      "disabledText": "Bitte rufen Sie uns an.",
       "text": "Reservierungen und Bestellungen sind jederzeit möglich",
       "success": "Ihre Reservierung wurde erfolgreich empfangen",
       "successText": "Wir freuen uns auf Sie",

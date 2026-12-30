@@ -11,6 +11,7 @@
     "@tsparticles/engine": "^4.6.0",
     "@tsparticles/react": "^4.6.0",
     "@tsparticles/slim": "^4.6.0",
+    "@vercel/blob": "^3.0.1",
     "formik": "^2.4.6",
     "howler": "^2.2.4",
     "libphonenumber-js": "^1.11.14",

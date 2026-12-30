@@ -63,6 +63,8 @@
         "timeMin": "Minimální doba rezervace"
       },
       "submit": "Rezervovat",
+      "disabledTitle": "Online rezervace jsou momentálně vypnuté",
+      "disabledText": "Zavolejte nám prosím.",
       "success": "Vaše rezervace byla úspěšně přijata",
       "successText": "Těšíme se na vás",
       "text": "Moznost reservace restaurace od 12:00 po dohode s maitelem",

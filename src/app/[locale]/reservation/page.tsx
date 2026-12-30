@@ -1,11 +1,15 @@
 import React from "react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 import { Hero, Media } from "~/components";
+import { getReservationStatus } from "~/lib/reservation-status";
 import { Form } from "./components";
 
-const Page: React.FC = () => {
-  const t = useTranslations();
+export const dynamic = "force-dynamic";
+
+const Page: React.FC = async () => {
+  const t = await getTranslations();
+  const { enabled } = await getReservationStatus();
 
   return (
     <React.Fragment>
@@ -14,7 +18,7 @@ const Page: React.FC = () => {
         title={t("reservation.title")}
       />
 
-      <Form />
+      <Form {...{ enabled }} />
       <Media />
     </React.Fragment>
   );

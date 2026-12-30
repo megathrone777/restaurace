@@ -62,6 +62,8 @@
         "timeMin": "Minimum reservation time"
       },
       "submit": "Reserve",
+      "disabledTitle": "Online reservations are currently disabled",
+      "disabledText": "Please call us.",
       "text": "Possibility of restaurant reservation from 12:00 after agreement with the owner",
       "success": "Your reservation has been successfully received",
       "successText": "We look forward to seeing you",
