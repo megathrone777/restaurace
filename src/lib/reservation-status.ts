@@ -1,4 +1,4 @@
-import { list, put } from "@vercel/blob";
+import { get, list, put } from "@vercel/blob";
 
 const STATUS_PATH = "reservation-status.json";
 
@@ -14,13 +14,16 @@ const getReservationStatus = async (): Promise<IReservationStatus> => {
     return { enabled: true };
   }
 
-  const response = await fetch(statusBlob.url, { cache: "no-store" });
+  const result = await get(STATUS_PATH, {
+    access: "private",
+    useCache: false,
+  });
 
-  if (!response.ok) {
-    throw new Error(`Unable to read reservation status: ${response.status}`);
+  if (!result || result.statusCode !== 200 || !result.stream) {
+    throw new Error("Unable to read reservation status blob");
   }
 
-  const status = (await response.json()) as IReservationStatus;
+  const status = (await new Response(result.stream).json()) as IReservationStatus;
 
   if (typeof status.enabled !== "boolean") {
     throw new Error("Reservation status blob has an invalid format");
@@ -33,7 +36,7 @@ const setReservationStatus = async (
   enabled: boolean,
 ): Promise<IReservationStatus> => {
   await put(STATUS_PATH, JSON.stringify({ enabled }), {
-    access: "public",
+    access: "private",
     addRandomSuffix: false,
     allowOverwrite: true,
   });
