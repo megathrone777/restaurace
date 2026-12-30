@@ -62,19 +62,19 @@ export const POST = async (request: NextRequest): Promise<Response> => {
     });
 
     const response = await fetch(
-      "https://api.telegram.org/bot8015378230:AAHNLRGf1HOae7MkdToXJehfNcnwOV2Xi_k/sendMessage",
+      `https://api.telegram.org/bot${process.env.BOT_TOKEN}/sendMessage`,
       {
         body: JSON.stringify({
           chat_id: chatId,
           text: `RESERVACE №${Date.now()} \n\n ${message.join(
-            "\n\n"
+            "\n\n",
           )} \n===============================`,
         }),
         headers: {
           "Content-Type": "application/json",
         },
         method: "POST",
-      }
+      },
     );
 
     if (response.ok) {
