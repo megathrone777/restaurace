@@ -62,7 +62,7 @@ export const POST = async (request: NextRequest): Promise<Response> => {
     });
 
     const response = await fetch(
-      "https://api.telegram.org/bot8015378230:AAHUe4n6Gp4t75cImtOg_D_yU_AOU9BeKQU/sendMessage",
+      "https://api.telegram.org/bot8015378230:AAHNLRGf1HOae7MkdToXJehfNcnwOV2Xi_k/sendMessage",
       {
         body: JSON.stringify({
           chat_id: chatId,
